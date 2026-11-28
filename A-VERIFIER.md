@@ -1,5 +1,26 @@
 # À vérifier par Julien avant publication
 
+## 000. Module Fiscalité, lot A (23/11/2026)
+
+**Plateformes (`data/plateformes-etrangeres.json`)** : l'outil n'affiche une raison sociale et une adresse que si `entite.statut` vaut `"verifie"`. Confirmées sur le site officiel : eToro, Kraken, Revolut (siège lituanien), XTB (succursale française). À vérifier sur les mentions légales officielles : Trade Republic, DEGIRO (entité exacte et nombre de comptes à déclarer), Interactive Brokers, Wise, PayPal, Binance, Coinbase, Crypto.com, SwissBorg (établie en France ou à l'étranger ?), Bybit, KuCoin, MEXC, Gate.io, BingX, et les établissements français (BoursoBank, Fortuneo, Bourse Direct, Bitstack, Meria, Deblock).
+
+**Cas ambigus** (marqués « À vérifier » dans l'outil) : comptes Trade Republic et Revolut avec IBAN FR, XTB (succursale française), SwissBorg. La lecture retenue (« un compte tenu par une succursale française n'est en principe pas un compte à l'étranger ») vient de sources secondaires.
+
+**Taux (`data/fiscalite-params.json`)** : statut `verifie_sources_secondaires` pour les prélèvements sociaux de l'assurance vie (17,2 %), le seuil de 50 000 € des comptes crypto, le barème des revenus 2025 et le plafond PER 2026. À recontrôler sur le texte officiel. Barème des revenus 2026 et dates de la déclaration 2027 : `a_confirmer`.
+
+**Capture d'email** : les formulaires du module passent par Formspree (comme le quiz), avec une source par formulaire. Pense à envoyer toi même le rappel en avril aux inscrits, ou à migrer vers Systeme.io pour l'automatiser.
+
+## 000bis. Module Fiscalité, lots B et C (24/11/2026)
+
+- **Bilan fiscal** (`bilan-fiscal.html`) et **test de résidence** (`fiscalite-expatrie.html`) : à tester sur ton téléphone avec tes vrais chiffres.
+- **Encadré « Mon cas concret »** de `fiscalite-expatrie.html` : emplacement prévu en commentaire HTML, rien n'est affiché tant que tu n'as pas rédigé ton texte.
+- **Guide payant** (`guide-declaration-investisseur.html`) : en liste d'attente. Le jour de la sortie, donne moi l'URL Systeme.io et le prix.
+- **Brouillon à valider** : `brouillons/article-formulaire-3916-bis.html` (non référencé).
+- **Articles mis à jour** : barème 2026 (impôts en France), plafonds PER des versements 2026 (4 710 € à 37 680 €, l'article annonçait 4 806 € à 38 448 €, qui valent pour 2027), report des plafonds PER sur 5 ans depuis 2026, seuil de 305 € retiré du minage (il ne concerne que les ventes).
+
+**Liens d'affiliation manquants** : aucun logiciel de fiscalité crypto dans tes partenaires. Emplacement prévu : zone `fx-cta-zone` du script `js/outil-declarations.js`.
+
+
 Ce fichier liste toutes les données chiffrées, dates et éléments à contrôler ou compléter avant la mise en ligne. Classé par ordre de priorité.
 
 ---

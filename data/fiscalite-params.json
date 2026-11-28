@@ -1,0 +1,168 @@
+{
+  "_lisez_moi": "Source unique des taux, plafonds et dates fiscales du site. Aucun taux ne doit être codé en dur ailleurs. Procédure de mise à jour annuelle : voir README-fiscalite.md. Statuts : verifie = confirmé sur une source officielle ; verifie_sources_secondaires = plusieurs sources concordantes, à recontrôler sur le texte officiel ; a_confirmer = pas encore publié.",
+  "regles_a_jour_le": "2026-11-23",
+  "regles_a_jour_le_texte": "23 novembre 2026",
+
+  "pfu": {
+    "taux_ir": 12.8,
+    "taux_ps": 18.6,
+    "taux_total": 31.4,
+    "depuis": "2026-01-01",
+    "note": "Hausse de 1,4 point de la CSG sur les revenus du capital (article 12 de la LFSS 2026). Avant 2026 : 30 % (12,8 % + 17,2 %).",
+    "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34913",
+    "statut": "verifie",
+    "verifie_le": "2026-11-23"
+  },
+
+  "prelevements_sociaux": {
+    "taux_general": 18.6,
+    "taux_assurance_vie": 17.2,
+    "csg_deductible": 6.8,
+    "note": "L'assurance vie est exclue de la hausse de 2026 et reste à 17,2 %. La CSG déductible (6,8 points) ne s'applique qu'en cas d'option pour le barème.",
+    "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2385",
+    "statut": "verifie_sources_secondaires",
+    "verifie_le": "2026-11-23"
+  },
+
+  "pea": {
+    "duree_exoneration_ans": 5,
+    "plafond_versements": 150000,
+    "plafond_pea_pme_cumule": 225000,
+    "note": "Après 5 ans, seuls les prélèvements sociaux (18,6 %) sont dus sur les gains. Pour un plan ouvert avant 2018, les gains acquis pendant les 5 premières années gardent les taux historiques : non géré par le moteur.",
+    "source": "https://www.impots.gouv.fr/portail/particulier/questions/jai-un-plan-depargne-en-actions-pea-les-retraits-sont-ils-imposables",
+    "statut": "verifie",
+    "verifie_le": "2026-11-23"
+  },
+
+  "assurance_vie": {
+    "duree_avantage_ans": 8,
+    "abattement_seul": 4600,
+    "abattement_couple": 9200,
+    "taux_ir_avant_8_ans": 12.8,
+    "taux_ir_apres_8_ans_sous_seuil": 7.5,
+    "taux_ir_apres_8_ans_au_dela": 12.8,
+    "seuil_versements": 150000,
+    "note": "Règles applicables aux versements effectués depuis le 27 septembre 2017. Au delà de 150 000 € de versements, le moteur applique un prorata entre 7,5 % et 12,8 %.",
+    "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F22414",
+    "statut": "verifie_sources_secondaires",
+    "verifie_le": "2026-11-23"
+  },
+
+  "cto": {
+    "report_moins_values_ans": 10,
+    "abattement_dividendes_bareme": 40,
+    "note": "Les moins values s'imputent sur les plus values de même nature de l'année et des 10 années suivantes. L'abattement de 40 % ne concerne que les dividendes, et seulement en cas d'option pour le barème.",
+    "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F21618",
+    "statut": "verifie_sources_secondaires",
+    "verifie_le": "2026-11-23"
+  },
+
+  "option_bareme": {
+    "case": "2OP",
+    "note": "L'option est globale : elle s'applique à tous les revenus et plus values du capital de l'année du foyer.",
+    "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34913",
+    "statut": "verifie_sources_secondaires",
+    "verifie_le": "2026-11-23"
+  },
+
+  "crypto": {
+    "seuil_cessions_exonerees": 305,
+    "formulaire": "2086",
+    "note": "Le seuil porte sur le total des prix de cession de l'année du foyer, pas sur la plus value. Ce n'est pas un abattement : au delà, toute la plus value est imposée.",
+    "source": "https://www.impots.gouv.fr/actualite/modalites-de-declaration-des-comptes-dactifs-numeriques-detenus-letranger",
+    "statut": "verifie_sources_secondaires",
+    "verifie_le": "2026-11-23"
+  },
+
+  "per": {
+    "taux_deduction_revenus": 10,
+    "plafond_minimum": 4710,
+    "plafond_maximum": 37680,
+    "annee_versements": 2026,
+    "note": "Plafond épargne retraite pour les versements de 2026 : 10 % des revenus professionnels 2025, au minimum 10 % du PASS 2025 (4 710 €) et au maximum 10 % de 8 PASS (37 680 €).",
+    "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34982",
+    "statut": "verifie_sources_secondaires",
+    "verifie_le": "2026-11-23"
+  },
+
+  "bareme_ir": {
+    "revenus": 2025,
+    "declaration": 2026,
+    "tranches": [
+      { "de": 0, "a": 11600, "taux": 0 },
+      { "de": 11600, "a": 29579, "taux": 11 },
+      { "de": 29579, "a": 84577, "taux": 30 },
+      { "de": 84577, "a": 181917, "taux": 41 },
+      { "de": 181917, "a": null, "taux": 45 }
+    ],
+    "note": "Barème par part de quotient familial, loi de finances n° 2026-103 du 19 février 2026. Le barème des revenus 2026 (déclaration 2027) sera fixé par la loi de finances pour 2027 : à remplacer dès sa publication. Le moteur ne gère pas le plafonnement du quotient familial ni la décote.",
+    "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1419",
+    "statut": "verifie_sources_secondaires",
+    "verifie_le": "2026-11-23",
+    "bareme_suivant": "a_confirmer"
+  },
+
+  "comptes_etrangers": {
+    "formulaire": "3916 et 3916 bis",
+    "amende_compte_bancaire": 1500,
+    "amende_compte_pays_non_cooperatif": 10000,
+    "amende_compte_actifs_numeriques": 750,
+    "amende_compte_actifs_numeriques_eleve": 1500,
+    "seuil_actifs_numeriques_eleve": 50000,
+    "note": "Amendes par compte non déclaré et par année. Un compte ouvert, utilisé ou clos pendant l'année se déclare, même vide ou inactif. Le seuil de 50 000 € porte sur la valeur du compte d'actifs numériques à un moment de l'année.",
+    "sources": [
+      "https://www.service-public.gouv.fr/particuliers/actualites/A18891",
+      "https://www.impots.gouv.fr/formulaire/3916/declaration-par-un-resident-dun-compte-letranger-ou-dun-contrat-de-capitalisation-o"
+    ],
+    "statut": "verifie",
+    "statut_seuil_50000": "verifie_sources_secondaires",
+    "verifie_le": "2026-11-23"
+  },
+
+  "formulaires": {
+    "3916": {
+      "titre": "Formulaire 3916 et 3916 bis",
+      "role": "Signaler chaque compte ouvert, utilisé ou clos à l'étranger pendant l'année, y compris les comptes d'actifs numériques.",
+      "ou": "Dans ta déclaration en ligne, rubrique « Annexes », ajoute le formulaire 3916 et 3916 bis, puis remplis une fiche par compte."
+    },
+    "2074": {
+      "titre": "Formulaire 2074",
+      "role": "Calculer tes plus values ou moins values de cession de titres (actions, ETF) détenus hors PEA quand ton courtier ne remplit pas la déclaration à ta place.",
+      "ou": "Annexe 2074 dans ta déclaration en ligne. Le résultat se reporte ensuite case 3VG (plus value) ou 3VH (moins value) de la déclaration principale."
+    },
+    "2047": {
+      "titre": "Formulaire 2047",
+      "role": "Déclarer les revenus de source étrangère, par exemple les dividendes et intérêts versés par un courtier étranger.",
+      "ou": "Annexe 2047 dans ta déclaration en ligne. Les montants se reportent ensuite sur la déclaration principale (2042)."
+    },
+    "2086": {
+      "titre": "Formulaire 2086",
+      "role": "Déclarer tes ventes de cryptos contre des euros ou contre un bien ou un service, et calculer ta plus value.",
+      "ou": "Annexe 2086 dans ta déclaration en ligne. Le résultat se reporte case 3AN (plus value) ou 3BN (moins value)."
+    },
+    "ifu": {
+      "titre": "Vérifier les montants préremplis",
+      "role": "Ton courtier ou ta banque français t'envoie un IFU (imprimé fiscal unique) et transmet les montants à l'administration.",
+      "ou": "Les cases sont en général déjà remplies dans ta déclaration. Compare avec ton IFU et corrige si besoin."
+    }
+  },
+
+  "calendrier": {
+    "annee_declaration": 2027,
+    "ouverture_declaration_en_ligne": "a_confirmer",
+    "date_limite_zone_1": "a_confirmer",
+    "date_limite_zone_2": "a_confirmer",
+    "date_limite_zone_3": "a_confirmer",
+    "date_limite_papier": "a_confirmer",
+    "reperes_generiques": [
+      { "periode": "Janvier", "evenement": "Tes courtiers et banques préparent les IFU de l'année écoulée. Pense à récupérer les relevés annuels de tes comptes étrangers." },
+      { "periode": "Février à mars", "evenement": "Réception des IFU. C'est le bon moment pour lister tes comptes étrangers et tes ventes de cryptos." },
+      { "periode": "Avril", "evenement": "Ouverture de la déclaration en ligne sur impots.gouv.fr (date exacte annoncée chaque année)." },
+      { "periode": "Fin mai à début juin", "evenement": "Dates limites de la déclaration en ligne, échelonnées selon ton département." },
+      { "periode": "Été", "evenement": "Réception de l'avis d'impôt. Vérifie que tes revenus de placement ont été pris en compte." },
+      { "periode": "Août à décembre", "evenement": "Tu peux encore corriger ta déclaration en ligne si tu as oublié un compte ou un revenu." }
+    ],
+    "source": "https://www.impots.gouv.fr/particulier/calendrier-fiscal",
+    "statut": "a_confirmer"
+  }
+}

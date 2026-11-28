@@ -532,6 +532,10 @@
                 <span class="nav-dropdown-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.12em;"><polyline points="20 6 9 17 4 12"/></svg></span>
                 <div><div class="nav-dropdown-text-title">Audit de portefeuille</div><div class="nav-dropdown-text-sub">Score tes 6 axes en 5 minutes</div></div>
               </a>
+              <a href="fiscalite.html" class="nav-dropdown-item">
+                <span class="nav-dropdown-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.12em;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg></span>
+                <div><div class="nav-dropdown-text-title">Fiscalité</div><div class="nav-dropdown-text-sub">Formulaires, taux et calendrier fiscal</div></div>
+              </a>
               <a href="outils.html" class="nav-dropdown-item">
                 <span class="nav-dropdown-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.12em;"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
                 <div><div class="nav-dropdown-text-title">Tous les outils</div><div class="nav-dropdown-text-sub">La page qui réunit tous les simulateurs</div></div>
@@ -587,6 +591,7 @@
           <li><a href="comparatif-assurance-vie.html">Comparateur assurance-vie</a></li>
           <li><a href="simulateur-credit-immobilier.html">Crédit immobilier</a></li>
           <li><a href="audit.html">Audit de portefeuille</a></li>
+          <li><a href="fiscalite.html">Fiscalité</a></li>
           <li><a href="outils.html">Tous les outils</a></li>
         </ul>
       </li>
@@ -1187,7 +1192,7 @@
           <p class="fisc-ecart" id="fisc-ecart">Capital brut identique : <strong>156 278 €</strong>. Écart entre la meilleure et la pire enveloppe : <strong>10 788 €</strong>.</p>
           <div class="fisc-warn" id="fisc-warn">Tes versements cumulés dépassent le plafond du PEA de 150 000€. Au delà, le surplus doit aller sur un CTO ou une assurance vie.</div>
           <p class="sim-disclaimer" style="color:var(--grey-3); margin-top:14px;">
-            Taux 2026 : PFU 31,4%, prélèvements sociaux PEA 18,6%, assurance vie 17,2%. Hypothèses : retrait total en fin de période, versements assurance vie sous 150 000€, abattement annuel non étalé. Un retrait étalé sur plusieurs années réduit encore la facture de l'assurance vie. Simulation indicative hors cas particuliers (TMI, option barème, succession). Les performances passées ne garantissent pas les performances futures. Ceci n'est pas un conseil en investissement.
+            Taux 2026 : PFU 31,4%, prélèvements sociaux PEA 18,6%, assurance vie 17,2% (règles à jour au <span id="fisc-regles-maj">23 novembre 2026</span>). Hypothèses : retrait total en fin de période, abattement annuel non étalé. Un retrait étalé sur plusieurs années réduit encore la facture de l'assurance vie. Simulation indicative hors cas particuliers (TMI, option barème, succession). Les performances passées ne garantissent pas les performances futures. Ceci n'est pas un conseil en investissement.
           </p>
         </div>
         <!-- COL 3 : Graphique -->
@@ -1204,6 +1209,7 @@
               Accéder à la formation →
             </a>
           </div>
+          <p style="margin-top:14px; font-size:14px; line-height:1.6; color:var(--grey-2);">Pour tes propres montants, <a href="bilan-fiscal.html" style="color:var(--navy); font-weight:700; text-decoration:underline;">fais ton bilan fiscal</a>. Tu as des comptes à l'étranger ou des cryptos ? <a href="outil-declaration-comptes-etrangers.html" style="color:var(--navy); font-weight:700; text-decoration:underline;">Vérifie quels formulaires remplir</a>, et retrouve toutes les règles sur <a href="fiscalite.html" style="color:var(--navy); font-weight:700; text-decoration:underline;">la page fiscalité</a>.</p>
         </div>
       </div>
       <div class="calc-interp" style="margin-top:24px;">
@@ -1256,6 +1262,7 @@
           <a href="a-propos.html">À propos</a>
           <a href="parrainage.html">Parrainages</a>
           <a href="calculateur.html">Outils</a>
+          <a href="fiscalite.html">Fiscalité</a>
           <a href="contact.html">Contact</a>
         </div>
         <div class="footer-col">
@@ -1289,6 +1296,7 @@
 
   <script defer src="js/main.js"></script>
   <script defer src="js/simulator.js"></script>
+  <script defer src="js/fiscalite-engine.js"></script>
   <!-- Interprétation contextuelle — Simulateur 1 Intérêts Composés -->
   <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -1718,12 +1726,14 @@
   <!-- ═══ Simulateur fiscal PEA / CTO / AV (fiscalité 2026) ═══ -->
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      if (!document.getElementById('fisc-versement')) return;
+      if (!document.getElementById('fisc-versement') || !window.JIFisc) return;
       let fiscChart = null;
+      let P = null;
       function eur(n) { return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(Math.round(n)); }
       const ids = ['fisc-versement', 'fisc-duree', 'fisc-rendement'];
 
       function calc() {
+        if (!P) return;
         const v = parseFloat(document.getElementById('fisc-versement').value);
         const dur = parseInt(document.getElementById('fisc-duree').value);
         const rate = parseFloat(document.getElementById('fisc-rendement').value);
@@ -1733,17 +1743,12 @@
         const versements = v * n;
         const gains = Math.max(0, brut - versements);
 
-        // PEA
-        const impPea = dur >= 5 ? gains * 0.186 : gains * 0.314;
+        // Taux lus dans data/fiscalite-params.json via le moteur commun (js/fiscalite-engine.js)
+        const impPea = JIFisc.fiscalitePEA({ gain: gains, ageAns: dur }, P).total;
         const netPea = brut - impPea;
-        // CTO
-        const impCto = gains * 0.314;
+        const impCto = JIFisc.fiscaliteCTO({ gain: gains, option: 'pfu', nature: 'plus_value' }, P).total;
         const netCto = brut - impCto;
-        // Assurance vie
-        const ab = situation === 'couple' ? 9200 : 4600;
-        let impAv;
-        if (dur >= 8) { impAv = Math.max(0, gains - ab) * 0.075 + gains * 0.172; }
-        else { impAv = gains * 0.30; }
+        const impAv = JIFisc.fiscaliteAV({ gain: gains, ageAns: dur, situation: situation, versements: versements }, P).total;
         const netAv = brut - impAv;
 
         // labels sliders
@@ -1824,7 +1829,7 @@
         }
       }
 
-      ids.forEach(function (id) { const el = document.getElementById(id); if (el) el.addEventListener('input', calc); });
+      ids.forEach(function (id) { const el = document.getElementById(id); if (el) el.addEventListener('input', function () { if (P) calc(); }); });
       document.querySelectorAll('#fiscalite .fire-tax-opt').forEach(function (btn) {
         btn.addEventListener('click', function () {
           document.querySelectorAll('#fiscalite .fire-tax-opt').forEach(function (b) { b.classList.toggle('active', b === btn); });
@@ -1832,7 +1837,16 @@
           calc();
         });
       });
-      calc();
+      // Les résultats par défaut restent affichés dans le HTML tant que les taux ne sont pas chargés
+      JIFisc.chargerParams('data/fiscalite-params.json').then(function (params) {
+        P = params;
+        var maj = document.getElementById('fisc-regles-maj');
+        if (maj) maj.textContent = P.regles_a_jour_le_texte;
+        calc();
+      }).catch(function () {
+        var maj = document.getElementById('fisc-regles-maj');
+        if (maj) maj.textContent = 'indisponible, recharge la page';
+      });
     });
   </script>
 </body>

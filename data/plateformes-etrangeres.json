@@ -1,0 +1,176 @@
+{
+  "_lisez_moi": "Plateformes utilisées par l'outil « Mes déclarations ». Règle absolue : rien n'est inventé. Une raison sociale ou une adresse n'est affichée aux visiteurs que si entite.statut vaut \"verifie\" (lue sur le site officiel de la plateforme). Les valeurs \"a_verifier\" sont des pistes à contrôler par Julien sur les mentions légales officielles avant de passer le statut à \"verifie\". etablissement_etranger : true = compte à l'étranger, false = établissement français, \"a_verifier\" = cas ambigu (succursale française, IBAN français). lien_affiliation renvoie à la source unique des liens (parrainage.html), jamais à une URL en dur.",
+  "maj": "2026-11-23",
+  "plateformes": [
+    {
+      "id": "trade-republic", "nom": "Trade Republic", "categorie": "courtier", "type_compte": "bancaire",
+      "etablissement_etranger": true, "question_iban": true, "formulaires": ["3916"],
+      "entite": { "raison_sociale": "Trade Republic Bank GmbH", "adresse": "Brunnenstraße 19-21, 10119 Berlin", "pays": "Allemagne", "statut": "a_verifier", "source": "https://traderepublic.com" },
+      "note": "Si ton IBAN commence par FR (compte ouvert auprès de la succursale française), il n'est en principe pas considéré comme un compte à l'étranger. Si tu as eu un IBAN allemand (DE) pendant l'année, même quelques jours, ce compte se déclare.",
+      "lien_affiliation": "source:parrainage.html#trade-republic", "statut_verification": "a_verifier"
+    },
+    {
+      "id": "degiro", "nom": "DEGIRO", "categorie": "courtier", "type_compte": "bancaire",
+      "etablissement_etranger": true, "question_iban": false, "formulaires": ["3916"],
+      "entite": { "raison_sociale": "flatexDEGIRO Bank SE, Dutch Branch", "adresse": "Amstelplein 1, 1096 HA Amsterdam", "pays": "Pays-Bas", "statut": "a_verifier", "source": "https://www.degiro.fr" },
+      "note": "L'adresse de la succursale néerlandaise figure sur le site officiel, mais l'entité qui détient le compte des clients français n'y est pas précisée. Plusieurs guides conseillent de déclarer deux comptes (titres et espèces) : à confirmer.",
+      "lien_affiliation": "source:parrainage.html#degiro", "statut_verification": "a_verifier"
+    },
+    {
+      "id": "interactive-brokers", "nom": "Interactive Brokers", "categorie": "courtier", "type_compte": "bancaire",
+      "etablissement_etranger": true, "question_iban": false, "formulaires": ["3916"],
+      "entite": { "raison_sociale": "Interactive Brokers Ireland Limited", "adresse": "a_verifier", "pays": "Irlande", "statut": "a_verifier", "source": "https://www.interactivebrokers.ie" },
+      "note": "", "lien_affiliation": null, "statut_verification": "a_verifier"
+    },
+    {
+      "id": "etoro", "nom": "eToro", "categorie": "courtier", "type_compte": "bancaire",
+      "etablissement_etranger": true, "question_iban": false, "formulaires": ["3916"],
+      "entite": { "raison_sociale": "eToro (Europe) Ltd", "adresse": "Neocleous Tower, 199 avenue Archbishop Makarios III, 9e étage, 3030 Limassol", "pays": "Chypre", "statut": "verifie", "source": "https://www.etoro.com/fr/customer-service/regulation-license/" },
+      "note": "Entité indiquée pour les clients de l'Union européenne. Si tu détiens aussi des cryptos sur eToro, ce compte peut relever des comptes d'actifs numériques : vérifie sur ton relevé annuel.",
+      "lien_affiliation": null, "statut_verification": "verifie"
+    },
+    {
+      "id": "xtb", "nom": "XTB", "categorie": "courtier", "type_compte": "bancaire",
+      "etablissement_etranger": "a_verifier", "question_iban": false, "formulaires": [],
+      "entite": { "raison_sociale": "XTB S.A. Succursale française", "adresse": "20 avenue André Prothin, 92400 Courbevoie", "pays": "France", "statut": "verifie", "source": "https://www.xtb.com/fr" },
+      "note": "XTB sert ses clients français via une succursale française d'une société polonaise. Selon la lecture la plus répandue, un compte tenu par une succursale française n'est pas un compte à l'étranger, mais vérifie la mention qui figure sur ton contrat et ton relevé.",
+      "lien_affiliation": null, "statut_verification": "a_verifier"
+    },
+    {
+      "id": "revolut", "nom": "Revolut", "categorie": "neobanque", "type_compte": "bancaire",
+      "etablissement_etranger": true, "question_iban": true, "formulaires": ["3916"],
+      "entite": { "raison_sociale": "Revolut Bank UAB", "adresse": "Konstitucijos ave. 21B, LT-08130 Vilnius", "pays": "Lituanie", "statut": "verifie", "source": "https://help.revolut.com/en-FR/help/transfers/inbound-transfers/how-to-receive-money-from-another-bank/what-account-details-should-i-use-to-transfer-money-to-my-revolut-account/what-is-revolut-s-bank-name-and-address/" },
+      "note": "Si ton IBAN commence par FR (succursale française, 10 avenue Kléber à Paris), il n'est en principe pas considéré comme un compte à l'étranger. Si tu as eu un IBAN lituanien (LT) pendant l'année, ce compte se déclare. Les cryptos détenues dans l'application peuvent constituer un compte d'actifs numériques distinct.",
+      "lien_affiliation": "source:parrainage.html#revolut", "statut_verification": "a_verifier"
+    },
+    {
+      "id": "wise", "nom": "Wise", "categorie": "paiement", "type_compte": "bancaire",
+      "etablissement_etranger": true, "question_iban": false, "formulaires": ["3916"],
+      "entite": { "raison_sociale": "Wise Europe SA", "adresse": "a_verifier", "pays": "Belgique", "statut": "a_verifier", "source": "https://wise.com" },
+      "note": "", "lien_affiliation": "source:parrainage.html#wise", "statut_verification": "a_verifier"
+    },
+    {
+      "id": "paypal", "nom": "PayPal", "categorie": "paiement", "type_compte": "bancaire",
+      "etablissement_etranger": true, "question_iban": false, "formulaires": ["3916"],
+      "entite": { "raison_sociale": "PayPal (Europe) S.à r.l. et Cie, S.C.A.", "adresse": "a_verifier", "pays": "Luxembourg", "statut": "a_verifier", "source": "https://www.paypal.com/fr/legalhub/home" },
+      "note": "Un compte PayPal est un compte de paiement ouvert à l'étranger : il se déclare même si tu ne t'en sers que pour tes achats.",
+      "lien_affiliation": "source:parrainage.html#paypal", "statut_verification": "a_verifier"
+    },
+    {
+      "id": "binance", "nom": "Binance", "categorie": "crypto", "type_compte": "actifs_numeriques",
+      "etablissement_etranger": true, "question_iban": false, "formulaires": ["3916"],
+      "entite": { "raison_sociale": "a_verifier", "adresse": "a_verifier", "pays": "a_verifier", "statut": "a_verifier", "source": "https://www.binance.com" },
+      "note": "Binance ferme les comptes de ses clients français le 31 décembre 2026. Un compte ouvert ou clos en 2026 se déclare quand même dans la déclaration de 2027.",
+      "lien_affiliation": null, "statut_verification": "a_verifier"
+    },
+    {
+      "id": "coinbase", "nom": "Coinbase", "categorie": "crypto", "type_compte": "actifs_numeriques",
+      "etablissement_etranger": true, "question_iban": false, "formulaires": ["3916"],
+      "entite": { "raison_sociale": "a_verifier", "adresse": "a_verifier", "pays": "a_verifier", "statut": "a_verifier", "source": "https://www.coinbase.com/legal" },
+      "note": "", "lien_affiliation": "source:parrainage.html#coinbase", "statut_verification": "a_verifier"
+    },
+    {
+      "id": "kraken", "nom": "Kraken", "categorie": "crypto", "type_compte": "actifs_numeriques",
+      "etablissement_etranger": true, "question_iban": false, "formulaires": ["3916"],
+      "entite": { "raison_sociale": "Payward Europe Solutions Limited", "adresse": "70 Sir John Rogerson's Quay, Dublin Docklands, Dublin 2, D02 R296", "pays": "Irlande", "statut": "verifie", "source": "https://www.kraken.com/legal/eea-terms" },
+      "note": "Entité indiquée pour les services crypto dans l'Espace économique européen.",
+      "lien_affiliation": null, "statut_verification": "verifie"
+    },
+    {
+      "id": "cryptocom", "nom": "Crypto.com", "categorie": "crypto", "type_compte": "actifs_numeriques",
+      "etablissement_etranger": true, "question_iban": false, "formulaires": ["3916"],
+      "entite": { "raison_sociale": "a_verifier", "adresse": "a_verifier", "pays": "a_verifier", "statut": "a_verifier", "source": "https://crypto.com" },
+      "note": "", "lien_affiliation": "source:parrainage.html#crypto-com", "statut_verification": "a_verifier"
+    },
+    {
+      "id": "swissborg", "nom": "SwissBorg", "categorie": "crypto", "type_compte": "actifs_numeriques",
+      "etablissement_etranger": "a_verifier", "question_iban": false, "formulaires": [],
+      "entite": { "raison_sociale": "a_verifier", "adresse": "a_verifier", "pays": "a_verifier", "statut": "a_verifier", "source": "https://swissborg.com" },
+      "note": "L'entité qui tient les comptes des clients français est à confirmer : selon qu'elle est établie en France ou à l'étranger, le compte se déclare ou non.",
+      "lien_affiliation": "source:parrainage.html#swissborg", "statut_verification": "a_verifier"
+    },
+    {
+      "id": "bybit", "nom": "Bybit", "categorie": "crypto", "type_compte": "actifs_numeriques",
+      "etablissement_etranger": true, "question_iban": false, "formulaires": ["3916"],
+      "entite": { "raison_sociale": "a_verifier", "adresse": "a_verifier", "pays": "a_verifier", "statut": "a_verifier", "source": "https://www.bybit.eu" },
+      "note": "", "lien_affiliation": "source:parrainage.html#bybit", "statut_verification": "a_verifier"
+    },
+    {
+      "id": "kucoin", "nom": "KuCoin", "categorie": "crypto", "type_compte": "actifs_numeriques",
+      "etablissement_etranger": true, "question_iban": false, "formulaires": ["3916"],
+      "entite": { "raison_sociale": "a_verifier", "adresse": "a_verifier", "pays": "a_verifier", "statut": "a_verifier", "source": "https://www.kucoin.com" },
+      "note": "", "lien_affiliation": "source:parrainage.html#kucoin", "statut_verification": "a_verifier"
+    },
+    {
+      "id": "mexc", "nom": "MEXC", "categorie": "crypto", "type_compte": "actifs_numeriques",
+      "etablissement_etranger": true, "question_iban": false, "formulaires": ["3916"],
+      "entite": { "raison_sociale": "a_verifier", "adresse": "a_verifier", "pays": "a_verifier", "statut": "a_verifier", "source": "https://www.mexc.com" },
+      "note": "", "lien_affiliation": "source:parrainage.html#mexc", "statut_verification": "a_verifier"
+    },
+    {
+      "id": "gateio", "nom": "Gate.io", "categorie": "crypto", "type_compte": "actifs_numeriques",
+      "etablissement_etranger": true, "question_iban": false, "formulaires": ["3916"],
+      "entite": { "raison_sociale": "a_verifier", "adresse": "a_verifier", "pays": "a_verifier", "statut": "a_verifier", "source": "https://www.gate.io" },
+      "note": "", "lien_affiliation": "source:parrainage.html#gate-io", "statut_verification": "a_verifier"
+    },
+    {
+      "id": "bingx", "nom": "BingX", "categorie": "crypto", "type_compte": "actifs_numeriques",
+      "etablissement_etranger": true, "question_iban": false, "formulaires": ["3916"],
+      "entite": { "raison_sociale": "a_verifier", "adresse": "a_verifier", "pays": "a_verifier", "statut": "a_verifier", "source": "https://bingx.com" },
+      "note": "", "lien_affiliation": "source:parrainage.html#bingx", "statut_verification": "a_verifier"
+    },
+    {
+      "id": "boursobank", "nom": "BoursoBank", "categorie": "francais", "type_compte": "bancaire",
+      "etablissement_etranger": false, "question_iban": false, "formulaires": ["ifu"],
+      "entite": { "raison_sociale": "a_verifier", "adresse": "a_verifier", "pays": "France", "statut": "a_verifier", "source": "https://www.boursobank.com" },
+      "note": "", "lien_affiliation": "source:parrainage.html#boursobank", "statut_verification": "a_verifier"
+    },
+    {
+      "id": "fortuneo", "nom": "Fortuneo", "categorie": "francais", "type_compte": "bancaire",
+      "etablissement_etranger": false, "question_iban": false, "formulaires": ["ifu"],
+      "entite": { "raison_sociale": "a_verifier", "adresse": "a_verifier", "pays": "France", "statut": "a_verifier", "source": "https://www.fortuneo.fr" },
+      "note": "", "lien_affiliation": "source:parrainage.html#fortuneo", "statut_verification": "a_verifier"
+    },
+    {
+      "id": "bourse-direct", "nom": "Bourse Direct", "categorie": "francais", "type_compte": "bancaire",
+      "etablissement_etranger": false, "question_iban": false, "formulaires": ["ifu"],
+      "entite": { "raison_sociale": "a_verifier", "adresse": "a_verifier", "pays": "France", "statut": "a_verifier", "source": "https://www.boursedirect.fr" },
+      "note": "", "lien_affiliation": null, "statut_verification": "a_verifier"
+    },
+    {
+      "id": "bitstack", "nom": "Bitstack", "categorie": "francais", "type_compte": "actifs_numeriques",
+      "etablissement_etranger": false, "question_iban": false, "formulaires": [],
+      "entite": { "raison_sociale": "a_verifier", "adresse": "a_verifier", "pays": "France", "statut": "a_verifier", "source": "https://bitstack-app.com" },
+      "note": "Plateforme française : pas de formulaire 3916, mais tes ventes de cryptos contre des euros se déclarent sur le 2086.",
+      "lien_affiliation": "source:parrainage.html#bitstack", "statut_verification": "a_verifier"
+    },
+    {
+      "id": "meria", "nom": "Meria", "categorie": "francais", "type_compte": "actifs_numeriques",
+      "etablissement_etranger": false, "question_iban": false, "formulaires": [],
+      "entite": { "raison_sociale": "a_verifier", "adresse": "a_verifier", "pays": "France", "statut": "a_verifier", "source": "https://meria.com" },
+      "note": "Plateforme française : pas de formulaire 3916, mais tes ventes de cryptos contre des euros se déclarent sur le 2086.",
+      "lien_affiliation": "source:parrainage.html#meria", "statut_verification": "a_verifier"
+    },
+    {
+      "id": "deblock", "nom": "Deblock", "categorie": "francais", "type_compte": "actifs_numeriques",
+      "etablissement_etranger": false, "question_iban": false, "formulaires": [],
+      "entite": { "raison_sociale": "a_verifier", "adresse": "a_verifier", "pays": "France", "statut": "a_verifier", "source": "https://deblock.com" },
+      "note": "Plateforme française : pas de formulaire 3916, mais tes ventes de cryptos contre des euros se déclarent sur le 2086.",
+      "lien_affiliation": "source:parrainage.html#deblock", "statut_verification": "a_verifier"
+    },
+    {
+      "id": "ledger", "nom": "Ledger", "categorie": "portefeuille", "type_compte": "aucun",
+      "etablissement_etranger": false, "question_iban": false, "formulaires": [],
+      "entite": { "raison_sociale": null, "adresse": null, "pays": null, "statut": "sans_objet", "source": null },
+      "note": "Un portefeuille matériel que tu contrôles toi même n'est pas un compte ouvert auprès d'un intermédiaire : en règle générale, il ne se déclare pas sur le 3916. Les ventes de cryptos qui en sortent restent à déclarer sur le 2086.",
+      "lien_affiliation": "source:parrainage.html#ledger", "statut_verification": "a_verifier"
+    },
+    {
+      "id": "trezor", "nom": "Trezor", "categorie": "portefeuille", "type_compte": "aucun",
+      "etablissement_etranger": false, "question_iban": false, "formulaires": [],
+      "entite": { "raison_sociale": null, "adresse": null, "pays": null, "statut": "sans_objet", "source": null },
+      "note": "Un portefeuille matériel que tu contrôles toi même n'est pas un compte ouvert auprès d'un intermédiaire : en règle générale, il ne se déclare pas sur le 3916. Les ventes de cryptos qui en sortent restent à déclarer sur le 2086.",
+      "lien_affiliation": "source:parrainage.html#trezor", "statut_verification": "a_verifier"
+    }
+  ]
+}
