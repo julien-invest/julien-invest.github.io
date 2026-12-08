@@ -154,11 +154,13 @@
           <li><a href="ressources.html" class="nav-link">Ressources</a></li>
         </ul>
         <div class="nav-cta">
+          <button type="button" class="nav-search" data-search-open aria-label="Rechercher sur le site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="nav-search-lbl">Rechercher</span><kbd>⌘K</kbd></button>
           <a href="formation.html" class="btn btn-gradient btn--sm">
             Accéder à la formation
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
           </a>
         </div>
+        <button type="button" class="nav-search nav-search--mobile" data-search-open aria-label="Rechercher sur le site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
         <button class="nav-hamburger" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -336,24 +338,23 @@
     <div class="container">
       <div class="section-header reveal">
         <span class="t-label">Le vrai problème</span>
-        <h2>Ne pas investir, c'est <em class="t-display">perdre de l'argent</em> chaque année</h2>
+        <h2>Ne pas investir, c'est <em class="t-display">perdre de l'argent</em> <span class="hl">chaque année</span></h2>
         <p>L'inflation érode ton épargne. Ne pas agir, c'est un choix, souvent le pire.</p>
       </div>
-      <div class="problem-grid">
-        <div class="problem-card reveal reveal-delay-1">
-          <div class="problem-card-header"><span class="problem-emoji"></span>
-          <h3>«&nbsp;Je ne comprends rien à la finance&nbsp;»</h3></div>
-          <p>Normal : l'école ne l'enseigne pas. Mais investir n'est pas réservé aux experts. Avec les bonnes bases, n'importe qui peut se lancer en quelques heures.</p>
+      <div class="chat-wrap">
+        <div class="chat-intro reveal">
+          <h3>Peut-être que tu <span class="hl">te dis…</span></h3>
+          <p>Ce sont les phrases que j'entends le plus souvent. Voici ce que je réponds à chaque fois.</p>
         </div>
-        <div class="problem-card reveal reveal-delay-2">
-          <div class="problem-card-header"><span class="problem-emoji"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.12em;"><circle cx="12" cy="12" r="10"/><path d="M15 9a3.5 3.5 0 0 0-6 2.5A3.5 3.5 0 0 0 15 15"/><line x1="7" y1="11" x2="13" y2="11"/><line x1="7" y1="13" x2="13" y2="13"/></svg></span>
-          <h3>«&nbsp;Je n'ai pas assez d'argent pour investir&nbsp;»</h3></div>
-          <p>Faux. On peut commencer avec 10€ par mois. L'important, c'est de commencer tôt : les intérêts composés font le reste sur la durée.</p>
-        </div>
-        <div class="problem-card reveal reveal-delay-3">
-          <div class="problem-card-header"><span class="problem-emoji"></span>
-          <h3>«&nbsp;J'ai peur de tout perdre en bourse&nbsp;»</h3></div>
-          <p>La vraie perte silencieuse, c'est l'inflation. Le livret A ne suffit plus. Une stratégie passive sur ETF, c'est simple, diversifié, et éprouvé depuis des décennies.</p>
+        <div class="chat" aria-label="Questions fréquentes de débutants et réponses de Julien">
+          <div class="chat-msg chat-msg--toi reveal reveal-delay-1">Je ne comprends rien à la finance.</div>
+          <div class="chat-row reveal reveal-delay-1"><img src="images/julien-denis.webp" alt="" class="chat-avatar" width="32" height="32" loading="lazy"><div class="chat-msg chat-msg--julien">Normal : l'école ne l'enseigne pas. Mais investir n'est pas réservé aux experts. Avec les bonnes bases, n'importe qui peut se lancer en quelques heures.</div></div>
+          <div class="chat-msg chat-msg--toi reveal reveal-delay-2">Je n'ai pas assez d'argent pour investir.</div>
+          <div class="chat-row reveal reveal-delay-2"><img src="images/julien-denis.webp" alt="" class="chat-avatar" width="32" height="32" loading="lazy"><div class="chat-msg chat-msg--julien">On peut commencer avec 10 € par mois. L'important, c'est de commencer tôt : les intérêts composés font le reste sur la durée.</div></div>
+          <div class="chat-msg chat-msg--toi reveal reveal-delay-3">J'ai peur de tout perdre en bourse.</div>
+          <div class="chat-row reveal reveal-delay-3"><img src="images/julien-denis.webp" alt="" class="chat-avatar" width="32" height="32" loading="lazy"><div class="chat-msg chat-msg--julien">La vraie perte silencieuse, c'est l'inflation. Une stratégie passive sur ETF est simple, diversifiée, et a fait ses preuves sur des décennies.</div></div>
+          <div class="chat-msg chat-msg--toi reveal reveal-delay-3">Mon argent est sur un Livret A, c'est déjà bien.</div>
+          <div class="chat-row reveal reveal-delay-3"><img src="images/julien-denis.webp" alt="" class="chat-avatar" width="32" height="32" loading="lazy"><div class="chat-msg chat-msg--julien">C'est parfait pour ton épargne de précaution. Mais pour faire grandir ton argent sur 10 ou 20 ans, il faut le faire travailler ailleurs.</div></div>
         </div>
       </div>
     </div>
@@ -425,8 +426,8 @@
           <span class="t-label">Qui suis-je ?</span>
           <h2>Ex-prof devenu<br><em class="t-display">investisseur indépendant</em></h2>
           <p>
-            Je m'appelle Julien. J'ai été professeur d'EPS certifié avant de tout quitter
-            pour créer du contenu sur la finance personnelle. Je suis quelqu'un qui a appris à travers mes erreurs,
+            Je m'appelle Julien. J'ai été professeur d'EPS certifié avant de me consacrer
+            entièrement à la finance personnelle et à Julien Invest. Je suis quelqu'un qui a appris à travers mes erreurs,
             et qui t'explique maintenant ce qu'il faut vraiment savoir.
           </p>
           <p>
@@ -434,6 +435,12 @@
             arrêter de croire que c'est réservé à une élite. Sur 10 ans, plus de 90 % des fonds gérés activement en Europe font moins bien
             que leur indice (<a href="https://www.spglobal.com/spdji/en/research-insights/spiva/" target="_blank" rel="noopener">étude SPIVA Europe de S&amp;P Dow Jones Indices</a>). La méthode passive sur ETF est à la portée de tous.
           </p>
+          <ol class="about-timeline">
+            <li><span class="about-tl-when">6 ans</span><span>Professeur d'EPS certifié</span></li>
+            <li><span class="about-tl-when">2020</span><span>Le déclic pour la finance personnelle, et la création de Julien Invest</span></li>
+            <li><span class="about-tl-when">2026</span><span>Julien Invest à temps plein</span></li>
+          </ol>
+          <p class="about-sign">En classe, j'ai pris goût à transmettre et à rendre simple ce qui semble compliqué. C'est exactement ce que je fais ici.</p>
           <div class="about-pills">
             <span class="about-pill"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.12em;"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg> ETF & PEA</span>
             <span class="about-pill"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.12em;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Investissement passif</span>
@@ -457,7 +464,7 @@
     <div class="container">
       <div class="section-header reveal">
         <span class="t-label">Comment je peux t'aider</span>
-        <h2>Trois façons d'<em class="t-display">accélérer</em> ton parcours</h2>
+        <h2>Trois façons d'<em class="t-display">accélérer</em> <span class="hl">ton parcours</span></h2>
         <p>Que tu préfères apprendre seul ou être accompagné, il y a une option pour toi.</p>
       </div>
       <div class="offers-grid">
@@ -732,7 +739,7 @@
     <div class="container">
       <div class="section-header reveal">
         <span class="t-label">Simulateur gratuit</span>
-        <h2>Combien peut valoir ton épargne<br><em class="t-display">dans 20 ans ?</em></h2>
+        <h2>Combien peut valoir <span class="hl">ton épargne</span><br><em class="t-display">dans 20 ans ?</em></h2>
         <p>Déplace les curseurs et vois les intérêts composés travailler pour toi en temps réel.</p>
       </div>
       <div class="sim-home-3col">
@@ -987,5 +994,6 @@
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
   <script defer src="js/simulator.js"></script>
   <script defer src="js/main.js"></script>
+  <script defer src="js/search.js"></script>
 </body>
 </html>

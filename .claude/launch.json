@@ -4,14 +4,36 @@
     {
       "name": "Serve (npx)",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["serve", ".", "--listen", "3000", "--no-clipboard"],
+      "runtimeArgs": [
+        "serve",
+        ".",
+        "--listen",
+        "3000",
+        "--no-clipboard"
+      ],
       "port": 3000
     },
     {
       "name": "Serve (Python)",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8080"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8080"
+      ],
       "port": 8080
+    },
+    {
+      "name": "Serve (8123)",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "serve",
+        ".",
+        "--listen",
+        "8123",
+        "--no-clipboard"
+      ],
+      "port": 8123
     }
   ]
 }

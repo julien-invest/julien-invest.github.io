@@ -644,11 +644,13 @@
           <li><a href="ressources.html" class="nav-link">Ressources</a></li>
         </ul>
         <div class="nav-cta">
+          <button type="button" class="nav-search" data-search-open aria-label="Rechercher sur le site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="nav-search-lbl">Rechercher</span><kbd>⌘K</kbd></button>
           <a href="formation.html" class="btn btn-gradient btn--sm">
             Accéder à la formation
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
           </a>
         </div>
+        <button type="button" class="nav-search nav-search--mobile" data-search-open aria-label="Rechercher sur le site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
         <button class="nav-hamburger" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -758,7 +760,7 @@
           </div>
           <div class="parr-grid">
             
-      <div class="p-card">
+      <div class="p-card" id="p-boursobank">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-boursobank.png" alt="BoursoBank" loading="lazy" onerror="handleLogoError(this)">
@@ -783,7 +785,7 @@
                   <a href="avis-boursobank.html" class="p-card-avis">Lire mon avis complet sur BoursoBank</a>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-fortuneo">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-fortuneo.png" alt="Fortuneo" loading="lazy" onerror="handleLogoError(this)">
@@ -808,7 +810,7 @@
                   <a href="avis-fortuneo.html" class="p-card-avis">Lire mon avis complet sur Fortuneo</a>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-degiro">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-degiro.png" alt="DEGIRO" loading="lazy" onerror="handleLogoError(this)">
@@ -834,7 +836,7 @@
           <p style="font-size:12px; color:var(--grey-3); margin:10px 0 0; line-height:1.5;">Compte à l'étranger ? <a href="outil-declaration-comptes-etrangers.html" style="color:var(--navy); text-decoration:underline;">Vérifie s'il faut le déclarer (formulaire 3916)</a></p>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-trade-republic">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-trade-republic.png" alt="Trade Republic" loading="lazy" onerror="handleLogoError(this)">
@@ -861,7 +863,7 @@
           <p style="font-size:12px; color:var(--grey-3); margin:10px 0 0; line-height:1.5;">Compte à l'étranger ? <a href="outil-declaration-comptes-etrangers.html" style="color:var(--navy); text-decoration:underline;">Vérifie s'il faut le déclarer (formulaire 3916)</a></p>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-xtb">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-xtb.png" alt="XTB" loading="lazy" onerror="handleLogoError(this)">
@@ -886,7 +888,7 @@
           <p style="font-size:12px; color:var(--grey-3); margin:10px 0 0; line-height:1.5;">Compte à l'étranger ? <a href="outil-declaration-comptes-etrangers.html" style="color:var(--navy); text-decoration:underline;">Vérifie s'il faut le déclarer (formulaire 3916)</a></p>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-bourse-direct">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-boursedirect.png" alt="Bourse Direct" loading="lazy" onerror="handleLogoError(this)">
@@ -922,7 +924,7 @@
           </div>
           <div class="parr-grid">
             
-      <div class="p-card">
+      <div class="p-card" id="p-revolut">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-revolut.png" alt="Revolut" loading="lazy" onerror="handleLogoError(this)">
@@ -948,7 +950,7 @@
           <p style="font-size:12px; color:var(--grey-3); margin:10px 0 0; line-height:1.5;">Compte à l'étranger ? <a href="outil-declaration-comptes-etrangers.html" style="color:var(--navy); text-decoration:underline;">Vérifie s'il faut le déclarer (formulaire 3916)</a></p>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-wise">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-wise.png" alt="Wise" loading="lazy" onerror="handleLogoError(this)">
@@ -974,7 +976,7 @@
           <p style="font-size:12px; color:var(--grey-3); margin:10px 0 0; line-height:1.5;">Compte à l'étranger ? <a href="outil-declaration-comptes-etrangers.html" style="color:var(--navy); text-decoration:underline;">Vérifie s'il faut le déclarer (formulaire 3916)</a></p>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-amex-gold">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-amex.png" alt="Amex Gold" loading="lazy" onerror="handleLogoError(this)">
@@ -996,7 +998,7 @@
                   <a href="avis-amex-gold.html" class="p-card-avis">Lire mon avis complet sur American Express Gold</a>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-deblock">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-deblock.png" alt="Deblock" loading="lazy" onerror="handleLogoError(this)">
@@ -1021,7 +1023,7 @@
                   <a href="avis-deblock.html" class="p-card-avis">Lire mon avis complet sur Deblock</a>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-paypal">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-paypal.png" alt="PayPal" loading="lazy" onerror="handleLogoError(this)">
@@ -1050,7 +1052,7 @@
           </div>
           <div class="parr-grid">
             
-      <div class="p-card">
+      <div class="p-card" id="p-linxea">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-linxea.png" alt="Linxea" loading="lazy" onerror="handleLogoError(this)">
@@ -1072,7 +1074,7 @@
           <a href="avis-linxea.html" class="p-card-avis">Lire mon avis complet sur Linxea</a>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-louve-invest">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-louve.svg" alt="Louve Invest" loading="lazy" onerror="handleLogoError(this)">
@@ -1111,7 +1113,7 @@
           </div>
           <div class="parr-grid">
             
-      <div class="p-card">
+      <div class="p-card" id="p-swissborg">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-swissborg.png" alt="SwissBorg" loading="lazy" onerror="handleLogoError(this)">
@@ -1137,7 +1139,7 @@
           <p style="font-size:12px; color:var(--grey-3); margin:10px 0 0; line-height:1.5;">Compte à l'étranger ? <a href="outil-declaration-comptes-etrangers.html" style="color:var(--navy); text-decoration:underline;">Vérifie s'il faut le déclarer (formulaire 3916)</a></p>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-bybit">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-bybit.png" alt="Bybit" loading="lazy" onerror="handleLogoError(this)">
@@ -1162,7 +1164,7 @@
           <p style="font-size:12px; color:var(--grey-3); margin:10px 0 0; line-height:1.5;">Compte à l'étranger ? <a href="outil-declaration-comptes-etrangers.html" style="color:var(--navy); text-decoration:underline;">Vérifie s'il faut le déclarer (formulaire 3916)</a></p>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-crypto-com">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-cryptocom.png" alt="Crypto.com" loading="lazy" onerror="handleLogoError(this)">
@@ -1188,7 +1190,7 @@
           <p style="font-size:12px; color:var(--grey-3); margin:10px 0 0; line-height:1.5;">Compte à l'étranger ? <a href="outil-declaration-comptes-etrangers.html" style="color:var(--navy); text-decoration:underline;">Vérifie s'il faut le déclarer (formulaire 3916)</a></p>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-mexc">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-mexc.png" alt="MEXC" loading="lazy" onerror="handleLogoError(this)">
@@ -1213,7 +1215,7 @@
           <p style="font-size:12px; color:var(--grey-3); margin:10px 0 0; line-height:1.5;">Compte à l'étranger ? <a href="outil-declaration-comptes-etrangers.html" style="color:var(--navy); text-decoration:underline;">Vérifie s'il faut le déclarer (formulaire 3916)</a></p>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-kucoin">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-kucoin.png" alt="KuCoin" loading="lazy" onerror="handleLogoError(this)">
@@ -1239,7 +1241,7 @@
           <p style="font-size:12px; color:var(--grey-3); margin:10px 0 0; line-height:1.5;">Compte à l'étranger ? <a href="outil-declaration-comptes-etrangers.html" style="color:var(--navy); text-decoration:underline;">Vérifie s'il faut le déclarer (formulaire 3916)</a></p>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-gate-io">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-gateio.png" alt="Gate.io" loading="lazy" onerror="handleLogoError(this)">
@@ -1264,7 +1266,7 @@
           <p style="font-size:12px; color:var(--grey-3); margin:10px 0 0; line-height:1.5;">Compte à l'étranger ? <a href="outil-declaration-comptes-etrangers.html" style="color:var(--navy); text-decoration:underline;">Vérifie s'il faut le déclarer (formulaire 3916)</a></p>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-bingx">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-bingx.png" alt="BingX" loading="lazy" onerror="handleLogoError(this)">
@@ -1289,7 +1291,7 @@
           <p style="font-size:12px; color:var(--grey-3); margin:10px 0 0; line-height:1.5;">Compte à l'étranger ? <a href="outil-declaration-comptes-etrangers.html" style="color:var(--navy); text-decoration:underline;">Vérifie s'il faut le déclarer (formulaire 3916)</a></p>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-coinbase">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-coinbase.png" alt="Coinbase" loading="lazy" onerror="handleLogoError(this)">
@@ -1315,7 +1317,7 @@
           <p style="font-size:12px; color:var(--grey-3); margin:10px 0 0; line-height:1.5;">Compte à l'étranger ? <a href="outil-declaration-comptes-etrangers.html" style="color:var(--navy); text-decoration:underline;">Vérifie s'il faut le déclarer (formulaire 3916)</a></p>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-bitget">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-bitget.png" alt="Bitget" loading="lazy" onerror="handleLogoError(this)">
@@ -1340,7 +1342,7 @@
           <p style="font-size:12px; color:var(--grey-3); margin:10px 0 0; line-height:1.5;">Compte à l'étranger ? <a href="outil-declaration-comptes-etrangers.html" style="color:var(--navy); text-decoration:underline;">Vérifie s'il faut le déclarer (formulaire 3916)</a></p>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-xexchange">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-xexchange.png" alt="XExchange" loading="lazy" onerror="handleLogoError(this)">
@@ -1364,7 +1366,7 @@
           <a href="https://xport.al/referral/cg2uvvmndb" target="_blank" rel="noopener noreferrer" class="p-card-cta">Profiter de l'offre →</a>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-bitstack">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-bitstack.png" alt="Bitstack" loading="lazy" onerror="handleLogoError(this)">
@@ -1386,7 +1388,7 @@
           <a href="avis-bitstack.html" class="p-card-avis">Lire mon avis complet sur Bitstack</a>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-meria">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-meria.png" alt="Meria" loading="lazy" onerror="handleLogoError(this)">
@@ -1422,7 +1424,7 @@
           </div>
           <div class="parr-grid">
             
-      <div class="p-card">
+      <div class="p-card" id="p-ledger">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-ledger.png" alt="Ledger" loading="lazy" onerror="handleLogoError(this)">
@@ -1447,7 +1449,7 @@
           <a href="avis-ledger.html" class="p-card-avis">Lire mon avis complet sur Ledger</a>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-trezor">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-trezor.png" alt="Trezor" loading="lazy" onerror="handleLogoError(this)">
@@ -1480,7 +1482,7 @@
           </div>
           <div class="parr-grid">
             
-      <div class="p-card">
+      <div class="p-card" id="p-tokimo">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-tokimo.png" alt="Tokimo" loading="lazy" onerror="handleLogoError(this)">
@@ -1505,7 +1507,7 @@
                   <a href="avis-tokimo.html" class="p-card-avis">Lire mon avis complet sur Tokimo</a>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-la-premiere-brique">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-premierebrique.png" alt="La Première Brique" loading="lazy" onerror="handleLogoError(this)">
@@ -1530,7 +1532,7 @@
           <a href="avis-la-premiere-brique.html" class="p-card-avis">Lire mon avis complet sur La Première Brique</a>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-bricks">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-bricks.png" alt="Bricks" loading="lazy" onerror="handleLogoError(this)">
@@ -1555,7 +1557,7 @@
           <a href="avis-bricks.html" class="p-card-avis">Lire mon avis complet sur Bricks</a>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p-clubfunding">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-clubfunding.svg" alt="ClubFunding" loading="lazy" onerror="handleLogoError(this)">
@@ -1587,7 +1589,7 @@
           </div>
           <div class="parr-grid">
             
-      <div class="p-card">
+      <div class="p-card" id="p-fundora">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-fundora.png" alt="Fundora" loading="lazy" onerror="handleLogoError(this)">
@@ -1624,7 +1626,7 @@
           </div>
           <div class="parr-grid">
 
-      <div class="p-card">
+      <div class="p-card" id="p-systeme-io">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-systemeio.svg" alt="Systeme.io" loading="lazy" onerror="handleLogoError(this)">
@@ -1643,7 +1645,7 @@
       </div>
 
 
-      <div class="p-card">
+      <div class="p-card" id="p-finary">
         <div class="p-card-header">
           <div class="p-card-logo-wrap">
             <img src="images/logo-finary.png" alt="Finary" loading="lazy" onerror="handleLogoError(this)">
@@ -1775,6 +1777,7 @@
   </footer>
 
   <script defer src="js/main.js"></script>
+  <script defer src="js/search.js"></script>
   <script>
   /* Progressive enhancement : copie du code parrainage + fallback logo.
      Le catalogue est rendu en HTML statique ci-dessus (SEO + robustesse). */

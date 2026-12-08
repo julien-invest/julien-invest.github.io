@@ -387,11 +387,13 @@
           <li><a href="ressources.html" class="nav-link">Ressources</a></li>
         </ul>
         <div class="nav-cta">
+          <button type="button" class="nav-search" data-search-open aria-label="Rechercher sur le site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="nav-search-lbl">Rechercher</span><kbd>⌘K</kbd></button>
           <a href="formation.html" class="btn btn-gradient btn--sm">
             Accéder à la formation
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
           </a>
         </div>
+        <button type="button" class="nav-search nav-search--mobile" data-search-open aria-label="Rechercher sur le site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
         <button class="nav-hamburger" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -547,7 +549,7 @@
     <div class="container">
       <div class="section-header reveal">
         <span class="t-label">Le programme</span>
-        <h2>8 modules pour tout<br><em class="t-display">maîtriser de A à Z</em></h2>
+        <h2><span class="hl">8 modules</span> pour tout<br><em class="t-display">maîtriser de A à Z</em></h2>
         <p>Chaque module est autonome. Tu peux les suivre dans l'ordre ou aller directement à ce dont tu as besoin.</p>
       </div>
       <div class="modules-grid">
@@ -699,6 +701,37 @@
   </section>
 
   <!-- ═══════════════════════ TARIF ═══════════════════════ -->
+  <section class="section" id="cout-inaction" style="background:var(--white);">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="t-label">Le vrai coût</span>
+        <h2>Combien te coûte<br><em class="t-display">de ne rien faire</em> ?</h2>
+        <p>Compare la même épargne laissée sur un Livret A et investie sur le long terme.</p>
+      </div>
+      <div class="inaction reveal">
+        <div class="inaction-ctrls">
+          <div class="sim-field">
+            <div class="sim-field-header"><label for="ina-mensuel">Ce que tu mets de côté chaque mois</label><span class="sim-field-val" id="ina-val-mensuel">200 €</span></div>
+            <input type="range" id="ina-mensuel" min="50" max="1000" step="25" value="200" class="sim-slider">
+            <div class="sim-field-range"><span>50 €</span><span>1 000 €</span></div>
+          </div>
+          <div class="sim-field">
+            <div class="sim-field-header"><label for="ina-duree">Pendant</label><span class="sim-field-val" id="ina-val-duree">15 ans</span></div>
+            <input type="range" id="ina-duree" min="5" max="30" step="1" value="15" class="sim-slider">
+            <div class="sim-field-range"><span>5 ans</span><span>30 ans</span></div>
+          </div>
+        </div>
+        <div class="inaction-res" aria-live="polite">
+          <div class="inaction-card"><span>Laissée sur un Livret A (<span id="ina-taux-livret">1,7</span> %)</span><strong id="ina-livret">41 000 €</strong></div>
+          <div class="inaction-card"><span>Investie à 7 % par an en moyenne</span><strong id="ina-invest">63 400 €</strong></div>
+          <div class="inaction-card inaction-card--ecart"><span>La différence</span><strong id="ina-ecart">+ 22 400 €</strong></div>
+        </div>
+        <p class="inaction-cta">La formation coûte <strong>147 €</strong>, une seule fois. <a href="#tarif" style="color:var(--navy); font-weight:700; text-decoration:underline;">Voir ce qu'elle contient</a></p>
+        <p class="inaction-note">Simulation pédagogique, pas une promesse. Hypothèses : versements mensuels constants, Livret A à son taux actuel maintenu sur toute la durée, 7 % par an pour un portefeuille d'actions monde (ordre de grandeur de la moyenne historique de long terme, non garanti), avant frais et impôts. Les performances passées ne préjugent pas des performances futures. Ceci n'est pas un conseil en investissement.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="pricing-section section" id="tarif">
     <div class="container">
       <div class="section-header reveal">
@@ -750,6 +783,34 @@
   </section>
 
   <!-- ═══════════════════════ FAQ ═══════════════════════ -->
+  <section class="section" id="comparer" style="background:var(--pearl);">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="t-label">Comparer avant de choisir</span>
+        <h2>Formation, YouTube, banquier :<br><em class="t-display">ce qui change</em> vraiment</h2>
+        <p>Chaque option a ses avantages. Voici une comparaison honnête, pour que tu choisisses en connaissance de cause.</p>
+      </div>
+      <div class="compare-honest reveal">
+        <div class="ji-table-scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Critère</th><th scope="col" class="is-us">Formation Julien Invest</th><th scope="col">Vidéos gratuites</th><th scope="col">Conseiller bancaire</th><th scope="col">Apprendre seul</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Prix</th><td class="is-us">147 €, une seule fois</td><td>Gratuit</td><td>Gratuit, souvent rémunéré par les produits vendus</td><td>Gratuit</td></tr>
+              <tr><th scope="row">Un parcours de A à Z</th><td class="is-us">Oui, 8 modules dans l'ordre</td><td>Rarement, il faut trier</td><td>Non</td><td>À construire toi même</td></tr>
+              <tr><th scope="row">Indépendance</th><td class="is-us">Liens affiliés toujours signalés</td><td>Variable selon le créateur</td><td>Propose en général les produits de sa banque</td><td>Oui</td></tr>
+              <tr><th scope="row">Règles fiscales à jour</th><td class="is-us">Mises à jour incluses à vie</td><td>Selon la date de la vidéo</td><td>Oui</td><td>À suivre toi même</td></tr>
+              <tr><th scope="row">Poser tes questions</th><td class="is-us">Groupe Discord privé des élèves</td><td>En commentaire</td><td>En rendez-vous</td><td>Nulle part</td></tr>
+              <tr><th scope="row">Adapté à ta situation</th><td class="is-us">Non, la formation est générale (c'est le rôle du <a href="coaching.html" style="color:var(--navy); text-decoration:underline;">coaching</a>)</td><td>Non</td><td>Oui</td><td>Non</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="compare-note">Comparaison indicative, qui décrit les situations les plus courantes.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="faq-section section">
     <div class="container">
       <div class="section-header reveal">
@@ -785,6 +846,7 @@
           <button class="faq-question">La formation remplace-t-elle un conseil financier professionnel ?<span class="faq-icon">+</span></button>
           <div class="faq-answer"><p>Non. La formation est éducative. Elle t'enseigne des principes généraux d'investissement passif. Pour une situation personnelle complexe (succession, fiscalité spécifique, etc.), consulte un conseiller en gestion de patrimoine agréé.</p></div>
         </div>
+        <p class="faq-more">Ta question n'est pas dans la liste ? <a href="contact.html">Écris-moi</a>, ou <a href="coaching.html">réserve une session</a> pour en parler de vive voix.</p>
       </div>
     </div>
   </section>
@@ -1288,5 +1350,79 @@
   </div>
 
   <script defer src="js/main.js"></script>
+  <script defer src="js/search.js"></script>
+  <script>
+    /* Programme en étapes cliquables : amélioration progressive de .modules-grid (la grille reste visible sans JS) */
+    (function () {
+      var grid = document.querySelector('.modules-grid');
+      if (!grid) return;
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('.module-card'));
+      if (cards.length < 2) return;
+      var mods = cards.map(function (c) {
+        return { num: c.querySelector('.module-num').textContent.trim(), titre: c.querySelector('h3').innerHTML, texte: c.querySelector('p').innerHTML, duree: (c.querySelector('.module-duration') || {}).innerHTML || '' };
+      });
+      var court = ['Mindset', 'Enveloppes', 'ETF', 'Portefeuille', 'Crypto', 'Stock picking', 'Psychologie', 'Plan d\'action'];
+      var wrap = document.createElement('div'); wrap.className = 'mstep reveal';
+      var nav = '<div class="mstep-nav" role="tablist" aria-label="Modules de la formation"><div class="mstep-line" aria-hidden="true"></div>' +
+        mods.map(function (m, i) { return '<button type="button" class="mstep-btn" role="tab" id="mstep-t' + i + '" aria-controls="mstep-panel" aria-selected="false" tabindex="-1" data-i="' + i + '"><span class="mstep-dot">' + (i + 1) + '</span><span class="mstep-lbl">' + (court[i] || ('Module ' + (i + 1))) + '</span></button>'; }).join('') + '</div>';
+      wrap.innerHTML = nav + '<div class="mstep-panel" id="mstep-panel" role="tabpanel" aria-live="polite"></div>' +
+        '<div class="mstep-foot"><span class="mstep-count"></span><div class="mstep-arrows"><button type="button" class="mstep-arrow" data-dir="-1" aria-label="Module précédent">←</button><button type="button" class="mstep-arrow" data-dir="1" aria-label="Module suivant">→</button></div></div>';
+      grid.parentNode.insertBefore(wrap, grid);
+      grid.classList.add('is-enhanced');
+      var btns = wrap.querySelectorAll('.mstep-btn'), panel = wrap.querySelector('.mstep-panel'), line = wrap.querySelector('.mstep-line');
+      var cur = 0;
+      function show(i, focus) {
+        cur = Math.max(0, Math.min(mods.length - 1, i));
+        var m = mods[cur];
+        panel.setAttribute('aria-labelledby', 'mstep-t' + cur);
+        panel.innerHTML = '<div class="mstep-big" aria-hidden="true">' + m.num + '</div><div><h3>' + m.titre + '</h3><p>' + m.texte + '</p>' + (m.duree ? '<span class="module-duration">' + m.duree + '</span>' : '') + '</div>';
+        btns.forEach(function (b, k) {
+          b.setAttribute('aria-selected', k === cur); b.tabIndex = k === cur ? 0 : -1; b.classList.toggle('is-done', k < cur);
+        });
+        line.style.width = (88 * cur / (mods.length - 1)) + '%';
+        wrap.querySelector('.mstep-count').textContent = 'Module ' + (cur + 1) + ' sur ' + mods.length;
+        wrap.querySelector('[data-dir="-1"]').disabled = cur === 0;
+        wrap.querySelector('[data-dir="1"]').disabled = cur === mods.length - 1;
+        if (focus) btns[cur].focus();
+      }
+      wrap.addEventListener('click', function (e) {
+        var b = e.target.closest('.mstep-btn'); if (b) return show(Number(b.dataset.i));
+        var a = e.target.closest('.mstep-arrow'); if (a) show(cur + Number(a.dataset.dir));
+      });
+      wrap.querySelector('.mstep-nav').addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1, true); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1, true); }
+        if (e.key === 'Home') { e.preventDefault(); show(0, true); }
+        if (e.key === 'End') { e.preventDefault(); show(mods.length - 1, true); }
+      });
+      show(0);
+    })();
+
+    /* Coût de l'inaction : Livret A (taux lu dans data/fiscalite-params.json) contre 7 %/an */
+    (function () {
+      var m = document.getElementById('ina-mensuel'), d = document.getElementById('ina-duree');
+      if (!m || !d) return;
+      var tauxLivret = 1.7, TAUX_INVEST = 7;
+      function eur(n) { return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(Math.round(n / 100) * 100); }
+      function fv(v, taux, ans) { var r = taux / 100 / 12, n = ans * 12; return r > 0 ? v * (Math.pow(1 + r, n) - 1) / r : v * n; }
+      function calc() {
+        var v = Number(m.value), ans = Number(d.value);
+        var a = fv(v, tauxLivret, ans), b = fv(v, TAUX_INVEST, ans);
+        document.getElementById('ina-val-mensuel').textContent = v + ' €';
+        document.getElementById('ina-val-duree').textContent = ans + ' ans';
+        document.getElementById('ina-livret').textContent = eur(a);
+        document.getElementById('ina-invest').textContent = eur(b);
+        document.getElementById('ina-ecart').textContent = '+ ' + eur(b - a);
+      }
+      m.addEventListener('input', calc); d.addEventListener('input', calc); calc();
+      fetch('data/fiscalite-params.json').then(function (r) { return r.json(); }).then(function (P) {
+        if (P.epargne_reglementee && P.epargne_reglementee.livret_a) {
+          tauxLivret = P.epargne_reglementee.livret_a;
+          document.getElementById('ina-taux-livret').textContent = String(tauxLivret).replace('.', ',');
+          calc();
+        }
+      }).catch(function () {});
+    })();
+  </script>
 </body>
 </html>
