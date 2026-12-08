@@ -23,3 +23,11 @@ Tout se règle dans `data/search-curated.json` :
 ## Statistiques
 
 Si le visiteur a accepté les cookies, chaque recherche est envoyée à Google Analytics (événement `search`), et les recherches sans résultat à part (`search_no_results`) : une bonne source d'idées d'articles.
+
+## Après une modification de CSS ou de JavaScript
+
+```
+python3 scripts/bump-version.py
+```
+
+Le script change le numéro de version (`?v=AAAAMMJJ`) des fichiers CSS et JavaScript dans toutes les pages. Sans lui, un visiteur peut garder l'ancienne feuille de style en cache pendant quelques minutes, ce qui donne une loupe géante ou une fenêtre de recherche sans mise en forme.

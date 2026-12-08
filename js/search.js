@@ -139,15 +139,27 @@
   }
 
   /* ───────────────────────── Interface ───────────────────────── */
+  var VERSION = '20261208';
   var racine = '', index = null, chargement = null;
   var THEMES_SUGGERES = ['PEA', 'Fiscalité', 'ETF', 'Assurance vie', 'Crypto', 'Livret A', 'Parrainage', 'Débuter'];
-  var ICONES = { rapide: '★', outil: '⚙', parrainage: '🎁', avis: '★', guide: '📘', article: '📄', video: '▶', page: '•' };
+  function svg(d) { return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+  var ICONES = {
+    outil: svg('<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>'),
+    parrainage: svg('<polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>'),
+    avis: svg('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'),
+    guide: svg('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'),
+    article: svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>'),
+    video: svg('<polygon points="6 4 20 12 6 20 6 4"/>'),
+    page: svg('<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/>')
+  };
+  var LIBELLES = { outil: 'Outil', parrainage: 'Code', avis: 'Avis', guide: 'Guide', article: 'Article', video: 'Vidéo', page: 'Page' };
+  var LOUPE = '<svg class="srch-loupe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function lien(u) { return racine + u; }
   function charger() {
     if (index) return Promise.resolve(index);
-    if (!chargement) chargement = fetch(racine + 'data/search-index.json').then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (d) { index = preparer(d); return index; });
+    if (!chargement) chargement = fetch(racine + 'data/search-index.json?v=' + VERSION).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (d) { index = preparer(d); return index; });
     return chargement;
   }
   var timerGA = null;
@@ -165,7 +177,7 @@
     return groupes.map(function (g) {
       return '<div class="srch-groupe"><div class="srch-groupe-titre">' + g.titre + (g.total > g.items.length ? ' <span>(' + g.total + ')</span>' : '') + '</div>' +
         g.items.map(function (it) {
-          return '<a class="srch-res" href="' + esc(lien(it.u)) + '" data-type="' + it.y + '"><span class="srch-ic" aria-hidden="true">' + (ICONES[g.id === 'rapide' ? it.y : g.id] || '•') + '</span><span class="srch-txt"><span class="srch-t">' + esc(it.t) + '</span><span class="srch-d">' + esc(it.d) + '</span></span></a>';
+          return '<a class="srch-res" href="' + esc(lien(it.u)) + '" data-type="' + it.y + '"><span class="srch-ic">' + (ICONES[it.y] || ICONES.page) + '</span><span class="srch-txt"><span class="srch-t">' + esc(it.t) + (g.id === 'rapide' ? ' <span class="srch-tag">' + (LIBELLES[it.y] || '') + '</span>' : '') + '</span><span class="srch-d">' + esc(it.d) + '</span></span></a>';
         }).join('') + '</div>';
     }).join('');
   }
@@ -182,7 +194,7 @@
     fen.className = 'srch-overlay';
     fen.hidden = true;
     fen.innerHTML = '<div class="srch-panel" role="dialog" aria-modal="true" aria-label="Rechercher sur le site">' +
-      '<form class="srch-bar" role="search" action="' + esc(lien('recherche.html')) + '"><svg class="srch-loupe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
+      '<form class="srch-bar" role="search" action="' + esc(lien('recherche.html')) + '">' + LOUPE +
       '<label for="srch-input" class="srch-sr">Rechercher</label><input id="srch-input" name="q" type="search" autocomplete="off" placeholder="PEA, fiscalité, Fortuneo, ETF…" enterkeyhint="search">' +
       '<button type="button" class="srch-close" aria-label="Fermer la recherche">Échap</button></form>' +
       '<div class="srch-body" aria-live="polite"></div>' +
@@ -200,7 +212,8 @@
         suivre(q, r.total);
       }).catch(function () { body.innerHTML = '<p class="srch-vide">La recherche n\'a pas pu se charger. Recharge la page.</p>'; });
     }
-    input.addEventListener('input', maj);
+    var tSaisie = null;
+    input.addEventListener('input', function () { clearTimeout(tSaisie); tSaisie = setTimeout(maj, index ? 60 : 0); });
     fen.addEventListener('click', function (e) {
       if (e.target === fen || e.target.closest('.srch-close')) return fermer();
       var c = e.target.closest('.srch-chip'); if (c) { input.value = c.dataset.q; maj(); input.focus(); }
@@ -231,6 +244,7 @@
     creerFenetre();
     dernierFocus = document.activeElement;
     fen.hidden = false;
+    requestAnimationFrame(function () { fen.classList.add('is-visible'); });
     document.documentElement.classList.add('srch-ouvert');
     var input = fen.querySelector('input');
     fen._maj();
@@ -239,6 +253,7 @@
   }
   function fermer() {
     if (!fen) return;
+    fen.classList.remove('is-visible');
     fen.hidden = true;
     document.documentElement.classList.remove('srch-ouvert');
     if (dernierFocus && dernierFocus.focus) dernierFocus.focus();
@@ -273,10 +288,18 @@
     if (typeof document === 'undefined') return;
     var s = document.currentScript || document.querySelector('script[src*="js/search.js"]');
     racine = s ? s.src.replace(/js\/search\.js.*$/, '') : '';
+    if (!document.querySelector('link[data-search-css]')) {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet'; l.href = racine + 'css/search.css?v=' + VERSION; l.setAttribute('data-search-css', '');
+      document.head.appendChild(l);
+    }
     function init() {
       document.addEventListener('click', function (e) {
         var b = e.target.closest && e.target.closest('[data-search-open]');
         if (b) { e.preventDefault(); ouvrir(); }
+      });
+      ['pointerenter', 'focusin', 'touchstart'].forEach(function (ev) {
+        document.addEventListener(ev, function (e) { if (e.target.closest && e.target.closest('[data-search-open], #srch-page-input')) charger().catch(function () {}); }, { passive: true, capture: true });
       });
       document.addEventListener('keydown', function (e) {
         var champ = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '') || (e.target && e.target.isContentEditable);
